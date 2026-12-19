@@ -1,0 +1,196 @@
+
+// 1. SELECT ALL REQUIRED ELEMENTS
+
+const form = document.getElementById("memberForm");
+
+const inputs = document.querySelectorAll("input, select, textarea");
+
+const errors = document.querySelectorAll(".error");
+
+const successMessage = document.getElementById("successMessage");
+
+const memberList = document.querySelector("#memberList");
+
+const memberCounter = document.getElementById("memberCounter");
+
+const darkModeBtn = document.getElementById("darkModeBtn");
+
+// Confirm elements are found
+console.log("Form:", form);
+console.log("Inputs:", inputs);
+console.log("Errors:", errors);
+console.log("Success:", successMessage);
+console.log("Member List:", memberList);
+console.log("Counter:", memberCounter);
+console.log("Dark Mode:", darkModeBtn);
+
+
+// 2. VALIDATE EACH FIELD
+
+function validateField(field) {
+
+    const error = field.parentElement.querySelector(".error");
+    const value = field.value.trim();
+
+    let message = "";
+
+    if (value === "") {
+        message = "This field is required.";
+    }
+
+    else if (field.id === "fullName" &&
+        !/^[a-zA-Z\s'-]+$/.test(value)) {
+        message = "Enter a valid full name.";
+    }
+
+    else if (field.id === "email" &&
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        message = "Enter a valid email address.";
+    }
+
+    else if (field.id === "phone" &&
+        !/^\+?[0-9\s-]{7,15}$/.test(value)) {
+        message = "Enter a valid phone number.";
+    }
+
+    error.textContent = message;
+
+    return message === "";
+}
+
+
+// 3. CLEAR ERRORS AS USER TYPES
+
+inputs.forEach(function(field) {
+
+    field.addEventListener("input", function() {
+        validateField(field);
+        successMessage.hidden = true;
+    });
+
+    field.addEventListener("change", function() {
+        validateField(field);
+    });
+
+});
+
+
+// 4. UPDATE MEMBER COUNTER
+
+function updateCounter() {
+
+    memberCounter.textContent =
+        memberList.querySelectorAll("li").length;
+
+}
+
+
+// 5. CAPTURE FORM SUBMISSION
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let isValid = true;
+
+    inputs.forEach(function(field) {
+
+        if (!validateField(field)) {
+            isValid = false;
+        }
+
+    });
+
+    if (!isValid) {
+        successMessage.hidden = true;
+        return;
+    }
+
+
+    // 6. REGISTER MEMBER USING DOM
+
+    const li = document.createElement("li");
+
+    li.className = "member-item";
+
+    const details = [
+        ["Name", "fullName"],
+        ["Email", "email"],
+        ["Phone", "phone"],
+        ["Gender", "gender"],
+        ["Address", "address"]
+    ];
+
+    details.forEach(function(item) {
+
+        const p = document.createElement("p");
+
+        p.textContent = item[0] + ": " +
+            document.getElementById(item[1]).value.trim();
+
+        li.appendChild(p);
+
+    });
+
+
+    // 7. REMOVE MEMBER
+
+    const removeBtn = document.createElement("button");
+
+    removeBtn.textContent = "Remove Member";
+
+    removeBtn.className = "remove-btn";
+
+    removeBtn.type = "button";
+
+    removeBtn.addEventListener("click", function() {
+
+        li.remove();
+
+        updateCounter();
+
+    });
+
+    li.appendChild(removeBtn);
+
+    memberList.appendChild(li);
+
+
+    // 8. UPDATE COUNTER
+
+    updateCounter();
+
+
+    // 9. SHOW SUCCESS MESSAGE AND RESET
+
+    successMessage.textContent =
+        "Member registered successfully!";
+
+    successMessage.hidden = false;
+
+    form.reset();
+
+    errors.forEach(function(error) {
+        error.textContent = "";
+    });
+
+});
+
+
+// 10. DARK MODE TOGGLE
+
+darkModeBtn.addEventListener("click", function() {
+
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+
+        darkModeBtn.textContent = "☀️ Light Mode";
+
+    } else {
+
+        darkModeBtn.textContent = "🌙 Dark Mode";
+
+    }
+
+});
