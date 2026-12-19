@@ -1,0 +1,64 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Registration System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Member Registration System</h1>
+    <button id="darkModeBtn" type="button">🌙 Dark Mode</button>
+</header>
+<main>
+    <section class="container">
+        <h2>Register New Member</h2>
+        <div id="successMessage" class="success" hidden>
+            Member registered successfully!
+        </div>
+        <form id="memberForm" novalidate>
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" placeholder="Enter full name">
+                <span class="error"></span>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter email">
+                <span class="error"></span>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter phone number">
+                <span class="error"></span>
+            </div>
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender">
+                    <option value="">Select gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+                <span class="error"></span>
+            </div>
+            <div class="form-group">
+                <label for="address">Address</label>
+                <textarea id="address" placeholder="Enter address"></textarea>
+                <span class="error"></span>
+            </div>
+            <button type="submit" class="register-btn">Register Member</button>
+        </form>
+    </section>
+    <section class="container">
+        <h2>Registered Members</h2>
+        <p>Total Members: <strong id="memberCounter">0</strong></p>
+        <ul id="memberList"></ul>
+    </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
